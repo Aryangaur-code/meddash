@@ -1,0 +1,400 @@
+.container {
+  padding: 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.header {
+  margin-bottom: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font-family: var(--font-clinical);
+  color: var(--color-text-muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Status & Quick Glance Row matching Screenshot 1 & 5 */
+.glanceGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 18px;
+}
+
+.statusTile {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.statusHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.statusIconCircle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1f7a4c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusIconRisk {
+  background: #d93829;
+}
+
+.statusValue {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.statusValueRisk {
+  color: #d93829;
+}
+
+/* Alert Banner Card matching Screenshot 5 */
+.alertBannerCard {
+  grid-column: 1 / -1;
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.alertLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.alertRedBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d93829;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.alertButtons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dismissBtn {
+  background: #131614;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: var(--font-ui-tight);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emergencyBtn {
+  background: #d93829;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: var(--font-ui-tight);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.microGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  grid-column: 1 / -1;
+}
+
+.microPanel {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.microPanel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.microTitle {
+  font-family: var(--font-ui-tight);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.microValue {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.microUnit {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.panel {
+  background: var(--color-surface-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.fullWidthPanel {
+  grid-column: 1 / -1;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary);
+}
+
+.fitnessSummary {
+  display: flex;
+  gap: 24px;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.metricValue {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.metricLabel {
+  font-family: var(--font-ui-tight);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.redText { color: #d93829; }
+.greenText { color: #1f7a4c; }
+.blueText { color: #2563eb; }
+
+.kgContent {
+  font-family: var(--font-clinical);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+}
+
+.kgHighlight {
+  color: #1f7a4c;
+  font-weight: 600;
+}
+
+.kgWarning {
+  color: #d93829;
+  font-weight: 600;
+}
+
+.supplyItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  padding: 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.supplyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.medName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.daysLeft {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.progressBarBg {
+  height: 8px;
+  background: #e1e8e3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s ease-in-out;
+}
+
+.fillNormal {
+  background: #1f7a4c;
+}
+
+.fillWarning {
+  background: #d93829;
+}
+
+.alertBadge {
+  background: #fdeceb;
+  color: #b42318;
+  border: 1px solid #f7c5c0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .glanceGrid,
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+  .microGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 18px 16px 84px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .panel {
+    padding: 18px 16px;
+  }
+  .microGrid {
+    gap: 10px;
+  }
+  .microPanel {
+    padding: 14px;
+  }
+  .microValue {
+    font-size: 20px;
+  }
+  .fitnessSummary {
+    gap: 12px;
+  }
+  .metricValue {
+    font-size: 22px;
+  }
+  .alertButtons {
+    width: 100%;
+  }
+  .dismissBtn,
+  .emergencyBtn {
+    flex: 1;
+    justify-content: center;
+  }
+}

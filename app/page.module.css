@@ -1,0 +1,585 @@
+.heroRoot {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(72, 146, 102, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 74%, rgba(16, 42, 28, 0.85) 0%, transparent 52%),
+    linear-gradient(145deg, #275e41 0%, #1c4730 48%, #133222 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 40px;
+}
+
+/* Soft botanical light dappled overlay */
+.ambientLight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(173, 224, 192, 0.14), transparent 55%),
+    radial-gradient(ellipse at 12% 85%, rgba(12, 34, 22, 0.45), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sceneBackdrop {
+  position: absolute;
+  right: -4%;
+  top: 4%;
+  width: 62%;
+  height: 92%;
+  pointer-events: auto;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.topBar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.brandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ghostPill {
+  font-family: var(--font-ui-tight);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.ghostPill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.darkPill {
+  font-family: var(--font-ui-tight);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #131614;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.darkPill:hover {
+  background: #1f2421;
+  transform: translateY(-2px);
+}
+
+.mainStage {
+  position: relative;
+  z-index: 3;
+  max-width: 1280px;
+  width: 100%;
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-ui-tight);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #e4f3ea;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 620px;
+}
+
+.heroSubtitle {
+  font-family: var(--font-clinical);
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(236, 245, 239, 0.86);
+  max-width: 540px;
+}
+
+.portalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.portalCard {
+  background: rgba(255, 255, 255, 0.96);
+  color: #121714;
+  border-radius: 22px;
+  padding: 20px 18px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 40px -12px rgba(9, 28, 18, 0.35);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transform-style: preserve-3d;
+}
+
+.portalCard:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: 0 28px 52px -12px rgba(9, 28, 18, 0.48);
+}
+
+.portalIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e6f0ea;
+  color: #1f7a4c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portalCardTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: #121714;
+  margin-bottom: 4px;
+}
+
+.portalCardDesc {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5a665e;
+}
+
+.portalActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui-tight);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f7a4c;
+  padding-top: 4px;
+}
+
+/* 3D Floating Mobile + Peel Card Stage (Matches screenshots 1 & 3) */
+.showcaseStage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  padding: 12px 0;
+}
+
+.phoneMockup {
+  width: 328px;
+  border-radius: 42px;
+  background: #101412;
+  padding: 11px;
+  box-shadow:
+    0 34px 70px -15px rgba(5, 19, 12, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  transform: rotateY(-7deg) rotateX(3deg);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.phoneMockup:hover {
+  transform: rotateY(-2deg) rotateX(1deg) translateY(-4px);
+}
+
+.phoneScreen {
+  border-radius: 32px;
+  overflow: hidden;
+  background: #f5f7f5;
+  color: #121714;
+}
+
+.phoneHeader {
+  background: linear-gradient(160deg, #255a3e 0%, #1a442e 100%);
+  padding: 14px 16px 26px;
+  color: #ffffff;
+}
+
+.phoneStatusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.dynamicIsland {
+  width: 78px;
+  height: 20px;
+  border-radius: 999px;
+  background: #0b0e0d;
+}
+
+.phoneAppBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.phoneBrand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.phoneBell {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneBellBadge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d93829;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneSheet {
+  background: #f5f7f5;
+  border-radius: 22px 22px 0 0;
+  margin-top: -16px;
+  padding: 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phoneSheetHeading {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #121714;
+}
+
+.phoneTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.phoneStatCard {
+  background: #ffffff;
+  border: 1px solid #e6ece7;
+  border-radius: 16px;
+  padding: 10px 11px;
+}
+
+.phoneStatTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: #5a665e;
+  margin-bottom: 4px;
+}
+
+.phoneStatDot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1f7a4c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneStatVal {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: #121714;
+}
+
+.phoneActivityCard {
+  background: #ffffff;
+  border: 1px solid #e6ece7;
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.phoneActivityTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #5a665e;
+  margin-bottom: 8px;
+}
+
+.phoneWeeklyPill {
+  background: #f2f5f3;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #121714;
+}
+
+.phoneBarsRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.phoneHours {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 700;
+  color: #121714;
+  white-space: nowrap;
+}
+
+.phoneBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 56px;
+}
+
+.phoneBar {
+  width: 18px;
+  border-radius: 6px;
+  background: #cce2d2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  color: #225339;
+}
+
+/* 3D Peeling Floating Card (Matches Screenshot 3) */
+.peelCard {
+  position: absolute;
+  right: -26px;
+  bottom: 32px;
+  width: 242px;
+  background: #ffffff;
+  color: #121714;
+  border-radius: 18px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-peel);
+  border: 1px solid #e1e8e3;
+  transform: rotate(-3.5deg) translateZ(44px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phoneMockup:hover .peelCard {
+  transform: rotate(-1.5deg) translateZ(56px) translateY(-4px);
+}
+
+.peelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.peelTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.peelActionBtn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #dce5de;
+  background: #ffffff;
+  font-family: var(--font-ui-tight);
+  font-size: 12px;
+  font-weight: 600;
+  color: #121714;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.footerMeta {
+  position: relative;
+  z-index: 4;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 12px;
+  color: rgba(236, 245, 239, 0.78);
+}
+
+.metaLabel {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+
+.metaValue {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .heroRoot {
+    padding: 20px 20px 28px;
+  }
+  .sceneBackdrop {
+    width: 100%;
+    right: 0;
+    top: 0;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+  .mainStage {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin: 24px auto;
+  }
+  .portalGrid {
+    grid-template-columns: 1fr;
+  }
+  .phoneMockup {
+    width: min(328px, 100%);
+    transform: none;
+  }
+  .phoneMockup:hover {
+    transform: none;
+  }
+  .peelCard {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 12px;
+    transform: none;
+  }
+  .phoneMockup:hover .peelCard {
+    transform: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .heroRoot {
+    padding: 16px 16px 24px;
+  }
+  .topBar {
+    gap: 10px;
+  }
+  .brandLockup span {
+    font-size: 16px;
+  }
+  .ghostPill {
+    display: none;
+  }
+  .darkPill {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .heroTitle {
+    font-size: 2rem;
+  }
+  .heroSubtitle {
+    font-size: 14.5px;
+  }
+}
