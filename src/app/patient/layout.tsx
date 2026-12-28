@@ -1,56 +1,83 @@
 'use client';
+
 import React from 'react';
-import { IconUserHeart, IconStethoscope, IconCalendarEvent, IconBuildingStore, IconActivity, IconPill, IconBrain, IconClipboardText } from '@tabler/icons-react';
+import {
+  IconStethoscope,
+  IconCalendarEvent,
+  IconBuildingStore,
+  IconActivity,
+  IconPill,
+  IconBrain,
+  IconClipboardText,
+  IconBell,
+  IconArrowLeft,
+} from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Chatbot from '@/components/patient/Chatbot';
+import MedDashBrandMark from '@/components/shared/MedDashBrandMark';
+import styles from './patient-layout.module.css';
+
+const PATIENT_NAV = [
+  { href: '/patient/doctors', label: 'Find Doctor', icon: IconStethoscope, match: (p: string) => p === '/patient' || p === '/patient/doctors' },
+  { href: '/patient/health', label: 'Health & Vitals', icon: IconActivity, match: (p: string) => p === '/patient/health' },
+  { href: '/patient/records', label: 'My Records', icon: IconCalendarEvent, match: (p: string) => p === '/patient/records' },
+  { href: '/patient/diagnostics', label: 'AI Diagnostics', icon: IconBrain, match: (p: string) => p.includes('/patient/diagnostics') },
+  { href: '/patient/intake', label: 'AI Intake', icon: IconClipboardText, match: (p: string) => p === '/patient/intake' },
+  { href: '/patient/medications', label: 'Drug Info', icon: IconPill, match: (p: string) => p === '/patient/medications' },
+  { href: '/patient/pharmacy', label: 'Pharmacy', icon: IconBuildingStore, match: (p: string) => p === '/patient/pharmacy' },
+];
 
 export default function PatientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-surface-base)', display: 'flex', flexDirection: 'column' }}>
-      <header style={{ height: '64px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', padding: '0 32px', justifyContent: 'space-between', backgroundColor: 'var(--color-surface-base)', zIndex: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--color-accent)', fontWeight: 600, fontSize: '18px' }}>
-          <IconUserHeart size={24} />
-          Patient Portal
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-          <nav style={{ display: 'flex', gap: '24px' }}>
-            <Link href="/patient/doctors" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient' ? 700 : 500 }}>
-              <IconStethoscope size={18} /> Find Doctor
-            </Link>
-            <Link href="/patient/health" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient/health' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient/health' ? 700 : 500 }}>
-              <IconActivity size={18} /> Fitness + Vitals
-            </Link>
-            <Link href="/patient/records" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient/records' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient/records' ? 700 : 500 }}>
-              <IconCalendarEvent size={18} /> My Records
-            </Link>
-            <Link href="/patient/diagnostics" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname.includes('/patient/diagnostics') ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname.includes('/patient/diagnostics') ? 700 : 500 }}>
-              <IconBrain size={18} /> AI Diagnostics
-            </Link>
-            <Link href="/patient/intake" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient/intake' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient/intake' ? 700 : 500 }}>
-              <IconClipboardText size={18} /> AI Intake
-            </Link>
-            <Link href="/patient/medications" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient/medications' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient/medications' ? 700 : 500 }}>
-              <IconPill size={18} /> Drug Info
-            </Link>
-            <Link href="/patient/pharmacy" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: pathname === '/patient/pharmacy' ? 'var(--color-accent)' : 'var(--color-text-muted)', textDecoration: 'none', fontWeight: pathname === '/patient/pharmacy' ? 700 : 500 }}>
-              <IconBuildingStore size={18} /> Pharmacy Connect
-            </Link>
-          </nav>
 
-          <Link href="/patient/profile" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'var(--color-text-primary)' }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--color-accent)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '14px' }}>
-              RK
-            </div>
+  return (
+    <div className={styles.shell}>
+      <header className={styles.header}>
+        <div className={styles.leftGroup}>
+          <Link href="/" title="Switch portal" className={styles.backBtn}>
+            <IconArrowLeft size={16} />
+          </Link>
+          <Link href="/patient" className={styles.brandLink}>
+            <MedDashBrandMark size={26} variant="light" />
+            <span className={styles.brandText}>MedDash Care</span>
+          </Link>
+        </div>
+
+        <nav className={styles.navStrip} aria-label="Patient navigation">
+          {PATIENT_NAV.map((item) => {
+            const active = item.match(pathname);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.navPill} ${active ? styles.navPillActive : ''}`}
+              >
+                <Icon size={16} stroke={active ? 2.1 : 1.7} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className={styles.rightGroup}>
+          <Link href="/patient/health" aria-label="Health alerts" className={styles.bellBtn}>
+            <IconBell size={18} />
+            <span className={styles.bellBadge}>2</span>
+          </Link>
+
+          <Link href="/patient/profile" className={styles.profilePill}>
+            <div className={styles.avatarCircle}>RK</div>
+            <span className={styles.profileLabel}>Profile</span>
           </Link>
         </div>
       </header>
-      <main style={{ flex: 1, backgroundColor: 'var(--color-surface-raised)', overflowY: 'auto', position: 'relative' }}>
+
+      <main className={styles.sheetMain}>
         {children}
         <Chatbot />
       </main>
     </div>
   );
 }
-

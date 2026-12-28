@@ -3,7 +3,7 @@
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background-color: var(--color-surface-base);
+  background-color: #193e2b;
 }
 
 .mainWrapper {
@@ -18,15 +18,21 @@
   flex: 1;
   height: calc(100vh - var(--topbar-height));
   overflow: hidden;
+  position: relative;
+  background-color: var(--color-surface-raised);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  box-shadow: 0 -6px 24px rgba(10, 28, 18, 0.14);
 }
 
 .contextPanel {
   width: var(--panel-context-width);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-surface-base);
   border-right: 1px solid var(--color-border);
-  transition: width var(--transition-layout), opacity var(--transition-layout);
+  transition: width var(--transition-layout), transform var(--transition-layout), opacity var(--transition-layout);
   overflow-y: auto;
   overflow-x: hidden;
+  flex-shrink: 0;
 }
 
 .contextPanel.collapsed {
@@ -36,13 +42,57 @@
 }
 
 .contextContent {
-  padding: 16px;
+  padding: 20px 14px;
   width: var(--panel-context-width);
+}
+
+.mobileBackdrop {
+  display: none;
 }
 
 .workspace {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   position: relative;
-  background-color: var(--color-surface-base);
+  background-color: var(--color-surface-raised);
+}
+
+@media (max-width: 900px) {
+  .contentWrapper {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  .contextPanel {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 45;
+    box-shadow: 12px 0 36px rgba(10, 28, 18, 0.25);
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .contextPanel.collapsed {
+    width: 260px;
+    transform: translateX(-105%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobileBackdrop {
+    display: block;
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(16, 42, 28, 0.42);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+  }
 }

@@ -11,15 +11,15 @@ export default function UnifiedAnalysis() {
   const [activeTab, setActiveTab] = useState<Tab>('xray');
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px' }}>
+    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px 16px' }}>
       
       {/* Header and Tabs */}
-      <div style={{ marginBottom: '32px', borderBottom: '1px solid var(--color-border)' }}>
-        <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '24px' }}>
+      <div style={{ marginBottom: '24px', borderBottom: '1px solid var(--color-border)' }}>
+        <h1 style={{ fontSize: '26px', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '18px' }}>
           AI Diagnostics Hub
         </h1>
         
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button 
             onClick={() => setActiveTab('xray')}
             style={{

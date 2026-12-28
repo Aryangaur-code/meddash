@@ -1,33 +1,56 @@
 .topbar {
   height: var(--topbar-height);
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-surface-base);
+  background: linear-gradient(155deg, #24573c 0%, #193e2b 100%);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 20px;
+  gap: 12px;
+  position: relative;
+  z-index: 30;
 }
 
 .left {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 200px;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.menuButton {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menuButton:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .logoPlaceholder {
   width: 24px;
   height: 24px;
-  border-radius: 4px;
-  background-color: var(--color-accent);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .institutionName {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--color-text-primary);
-  max-width: 160px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  max-width: 180px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -37,58 +60,65 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  min-width: 0;
+  padding: 0 8px;
 }
 
 .searchBar {
   display: flex;
   align-items: center;
-  background-color: var(--color-surface-overlay);
-  border: 1px solid transparent;
-  border-radius: var(--radius-card);
-  padding: 0 12px;
-  height: 36px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 0 14px;
+  height: 38px;
   width: 100%;
-  max-width: 480px;
-  transition: border-color var(--transition-util);
-  color: var(--color-text-muted);
+  max-width: 440px;
+  transition: background-color var(--transition-util), border-color var(--transition-util);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.searchBar:hover, .searchBar:focus-within {
-  border-color: var(--color-border-strong);
+.searchBar:hover,
+.searchBar:focus-within {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .searchIcon {
   margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .searchInput {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
-  font-size: 14px;
-  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: #ffffff;
 }
 
 .searchInput::placeholder {
-  color: var(--color-text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .searchShortcut {
   font-family: var(--font-mono);
-  font-size: 12px;
-  background-color: var(--color-surface-base);
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--color-border);
+  font-size: 11px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 999px;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 20px;
-  width: 200px;
+  gap: 10px;
   justify-content: flex-end;
+  flex-shrink: 0;
 }
 
 .recordingIndicator {
@@ -106,71 +136,103 @@
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.4); }
-  70% { box-shadow: 0 0 0 6px rgba(217, 48, 37, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(217, 56, 41, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(217, 56, 41, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 56, 41, 0); }
 }
 
 .recordingLabel {
-  color: var(--color-status-critical);
+  color: #ffd7d4;
   font-size: 13px;
   font-weight: 500;
 }
 
 .iconButton {
-  background: none;
+  background: rgba(255, 255, 255, 0.16);
   border: none;
-  color: var(--color-text-ghost);
+  color: #ffffff;
   cursor: pointer;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: background-color 160ms ease;
 }
 
 .iconButton:hover {
-  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  background-color: var(--color-status-critical);
-  color: #fff;
+  top: -3px;
+  right: -3px;
+  background-color: #d93829;
+  color: #ffffff;
   font-size: 10px;
-  font-weight: 600;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 4px;
 }
 
 .profileDropdown {
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: var(--color-text-primary);
+  color: #ffffff;
+  transition: background-color 160ms ease;
+}
+
+.profileDropdown:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .profileAvatar {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background-color: var(--color-surface-overlay);
+  background-color: #ffffff;
+  color: #1f7a4c;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .profileName {
-  font-size: 14px;
+  font-family: var(--font-ui-tight);
+  font-size: 13px;
   font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 0 14px;
+  }
+  .searchShortcut,
+  .profileName {
+    display: none;
+  }
+  .center {
+    display: none;
+  }
+  .profileDropdown {
+    padding: 3px 6px 3px 3px;
+    gap: 4px;
+  }
 }

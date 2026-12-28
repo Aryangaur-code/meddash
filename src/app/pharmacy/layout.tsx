@@ -14,7 +14,7 @@ export default function PharmacyLayout({ children }: { children: React.ReactNode
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
           <h1 className={styles.sidebarTitle}>Pharmacy Portal</h1>
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Dawaa Dost - Jhotwara</p>
+          <p style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.78)' }}>Dawaa Dost - Jhotwara</p>
         </div>
         
         <nav className={styles.sidebarNav}>
@@ -26,10 +26,10 @@ export default function PharmacyLayout({ children }: { children: React.ReactNode
           </Link>
         </nav>
 
-        <div style={{ padding: '16px', borderTop: '1px solid var(--border-subtle)' }}>
+        <div style={{ padding: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.14)' }}>
           <button 
             className={styles.navItem} 
-            style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)' }}
+            style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255, 255, 255, 0.88)' }}
             onClick={() => router.push('/')}
           >
             <IconLogout size={20} /> Switch Portal

@@ -50,15 +50,16 @@ export default function Chatbot() {
       {!isOpen && (
         <button 
           onClick={() => setIsOpen(true)}
-          style={{ position: 'fixed', bottom: '32px', right: '32px', width: '60px', height: '60px', borderRadius: '50%', background: 'var(--color-accent)', color: 'white', border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(16, 185, 129, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
+          aria-label="Open AI Health Assistant"
+          style={{ position: 'fixed', bottom: '20px', right: '20px', width: '56px', height: '56px', borderRadius: '50%', background: 'var(--color-cta-dark)', color: 'white', border: 'none', cursor: 'pointer', boxShadow: '0 10px 24px rgba(16, 42, 28, 0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}
         >
-          <IconMessageCircle2 size={32} />
+          <IconMessageCircle2 size={28} />
         </button>
       )}
 
       {/* Chat Window */}
       {isOpen && (
-        <div style={{ position: 'fixed', bottom: '32px', right: '32px', width: '350px', height: '500px', background: 'var(--color-surface-base)', borderRadius: '16px', boxShadow: '0 12px 32px rgba(0,0,0,0.2)', display: 'flex', flexDirection: 'column', zIndex: 1000, border: '1px solid var(--color-border)', overflow: 'hidden' }}>
+        <div style={{ position: 'fixed', bottom: '16px', right: '12px', width: 'min(360px, calc(100vw - 24px))', height: 'min(500px, calc(100vh - 96px))', background: 'var(--color-surface-base)', borderRadius: '22px', boxShadow: '0 16px 40px rgba(16, 42, 28, 0.24)', display: 'flex', flexDirection: 'column', zIndex: 1000, border: '1px solid var(--color-border)', overflow: 'hidden' }}>
           
           <div style={{ background: 'var(--color-accent)', color: 'white', padding: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}>

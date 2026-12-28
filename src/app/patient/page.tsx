@@ -80,17 +80,17 @@ export default function PatientDashboard() {
   };
 
   return (
-    <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '48px 32px' }}>
+    <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '28px 16px' }}>
       
       {/* Connect By ID Section */}
-      <div style={{ backgroundColor: 'var(--color-surface-base)', border: '1px solid var(--color-accent)', borderRadius: 'var(--radius-lg)', padding: '24px', marginBottom: '32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
+      <div className="card-3d-tactile" style={{ padding: '22px', marginBottom: '28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+        <div style={{ flex: '1 1 240px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: '4px' }}>Already know your doctor?</h2>
           <p style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>Enter their Unique Doctor ID to connect immediately.</p>
         </div>
-        <form onSubmit={handleDirectConnect} style={{ display: 'flex', gap: '8px' }}>
-          <input type="text" placeholder="e.g. DOC-12345" value={directDocId} onChange={e => setDirectDocId(e.target.value)} style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', outline: 'none', backgroundColor: 'var(--color-surface-raised)' }} />
-          <button type="submit" style={{ padding: '12px 24px', backgroundColor: 'var(--color-accent)', color: 'white', border: 'none', borderRadius: 'var(--radius-md)', fontWeight: 600, cursor: 'pointer' }}>Connect</button>
+        <form onSubmit={handleDirectConnect} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flex: '1 1 260px', justifyContent: 'flex-end' }}>
+          <input type="text" placeholder="e.g. DOC-12345" value={directDocId} onChange={e => setDirectDocId(e.target.value)} style={{ flex: '1 1 160px', minWidth: 0, padding: '11px 16px', borderRadius: '999px', border: '1px solid var(--color-border)', outline: 'none', backgroundColor: 'var(--color-surface-raised)', color: 'var(--color-text-primary)' }} />
+          <button type="submit" style={{ padding: '11px 22px', backgroundColor: 'var(--color-cta-dark)', color: 'white', border: 'none', borderRadius: '999px', fontWeight: 600, cursor: 'pointer' }}>Connect</button>
         </form>
       </div>
 
@@ -162,28 +162,28 @@ export default function PatientDashboard() {
           </div>
         ) : (
           filteredDoctors.map(doc => (
-            <div key={doc.id} style={{ display: 'flex', background: 'var(--color-surface-base)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-lg)', padding: '24px', gap: '24px', alignItems: 'center' }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--color-surface-raised)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', color: 'var(--color-accent)', fontWeight: 600 }}>
+            <div key={doc.id} className="card-3d-tactile" style={{ display: 'flex', flexWrap: 'wrap', padding: '20px', gap: '18px', alignItems: 'center' }}>
+              <div style={{ width: '68px', height: '68px', borderRadius: '50%', background: 'var(--color-accent-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', color: 'var(--color-accent)', fontWeight: 700, flexShrink: 0 }}>
                 {doc.name.split(' ').slice(-1)[0][0]}
               </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <h3 style={{ fontSize: '20px', fontFamily: 'var(--font-serif)', marginBottom: '4px' }}>{doc.name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#FEF3C7', color: '#B45309', padding: '4px 8px', borderRadius: '4px', fontSize: '13px', fontWeight: 600 }}>
+              <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
+                  <h3 style={{ fontSize: '19px', fontFamily: 'var(--font-display)', marginBottom: '4px' }}>{doc.name}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#FEF3C7', color: '#B45309', padding: '4px 10px', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600 }}>
                     <IconStarFilled size={14} /> {doc.rating} ({doc.reviews} reviews)
                   </div>
                 </div>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginBottom: '12px' }}>{doc.degree} • {doc.specialization}</p>
-                <div style={{ display: 'flex', gap: '16px', fontSize: '14px', color: 'var(--color-text-base)' }}>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginBottom: '10px', fontFamily: 'var(--font-clinical)' }}>{doc.degree} • {doc.specialization}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '13.5px', color: 'var(--color-text-base)' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><IconMapPin size={16} color="var(--color-accent)" /> {doc.postingHospital}, {doc.city}</span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 500 }}><IconCoinRupee size={16} color="var(--color-accent)" /> Approx Fee: ₹{doc.fee}</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }} className="tabular-nums"><IconCoinRupee size={16} color="var(--color-accent)" /> Approx Fee: ₹{doc.fee}</span>
                 </div>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', minWidth: '160px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '10px', flex: '0 1 160px', minWidth: '140px' }}>
                 <button 
                   onClick={() => handleBook(doc)}
                   disabled={bookedDoctorId === doc.id}
-                  style={{ width: '100%', padding: '12px 24px', background: bookedDoctorId === doc.id ? '#10B981' : 'var(--color-accent)', color: 'white', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.2s' }}
+                  style={{ width: '100%', padding: '11px 20px', background: bookedDoctorId === doc.id ? '#1f7a4c' : 'var(--color-cta-dark)', color: 'white', border: 'none', borderRadius: '999px', cursor: 'pointer', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.2s' }}
                 >
                   {bookedDoctorId === doc.id ? <><IconCheck size={18} /> Booked!</> : 'Consult Now'}
                 </button>

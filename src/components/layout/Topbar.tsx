@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import styles from './Topbar.module.css';
-import { IconSearch, IconBell, IconUser, IconSettings, IconLogout, IconSquarePlus } from '@tabler/icons-react';
+import { IconSearch, IconBell, IconUser, IconSettings, IconLogout, IconMenu2 } from '@tabler/icons-react';
 import { useAppContext } from '@/context/AppContext';
 import { useRouter } from 'next/navigation';
+import MedDashBrandMark from '@/components/shared/MedDashBrandMark';
 
 export default function Topbar({ toggleContext }: { toggleContext: () => void }) {
   const [isRecording, setIsRecording] = useState(false);
@@ -39,8 +40,21 @@ export default function Topbar({ toggleContext }: { toggleContext: () => void })
   return (
     <header className={styles.topbar}>
       <div className={styles.left}>
-        <IconSquarePlus size={26} color="var(--color-accent)" />
-        <span className={styles.institutionName}>MedDash Hospital</span>
+        <button
+          type="button"
+          className={styles.menuButton}
+          onClick={toggleContext}
+          aria-label="Toggle navigation menu"
+        >
+          <IconMenu2 size={20} />
+        </button>
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', minWidth: 0 }}
+          onClick={() => router.push('/')}
+        >
+          <MedDashBrandMark size={26} variant="light" />
+          <span className={styles.institutionName}>MedDash Clinical</span>
+        </div>
       </div>
 
       <div className={styles.center}>
@@ -72,10 +86,10 @@ export default function Topbar({ toggleContext }: { toggleContext: () => void })
 
           {isNotificationsOpen && (
             <div style={{
-              position: 'absolute', top: 'calc(100% + 8px)', right: '-40px',
-              width: '380px', backgroundColor: 'var(--color-surface-base)',
+              position: 'absolute', top: 'calc(100% + 8px)', right: '0',
+              width: 'min(360px, calc(100vw - 24px))', backgroundColor: 'var(--color-surface-base)',
               border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)',
-              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3)',
+              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.15)',
               zIndex: 100, overflow: 'hidden'
             }}>
               <div style={{ padding: '16px', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

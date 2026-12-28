@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './AppShell.module.css';
-import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -13,7 +12,9 @@ import {
   IconFileInvoice,
   IconChartBar,
   IconSettings,
-  IconCalendarEvent
+  IconCalendarEvent,
+  IconScan,
+  IconTag,
 } from '@tabler/icons-react';
 
 const navItems = [
@@ -21,6 +22,8 @@ const navItems = [
   { icon: IconCalendarEvent, label: 'Schedule', path: '/doctor/schedule' },
   { icon: IconStethoscope, label: 'Consultations', path: '/doctor/consultation' },
   { icon: IconUsers, label: 'Patients', path: '/doctor/patients' },
+  { icon: IconScan, label: 'AI Diagnostics', path: '/doctor/diagnostics' },
+  { icon: IconTag, label: 'Image Labelling', path: '/doctor/labelling' },
   { icon: IconPill, label: 'Prescriptions', path: '/doctor/prescriptions' },
   { icon: IconFileInvoice, label: 'Claims', path: '/doctor/claims' },
   { icon: IconUsers, label: 'Specialist Network', path: '/doctor/network' },
@@ -33,48 +36,86 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const toggleContextPanel = () => setIsContextCollapsed(!isContextCollapsed);
+  // Start collapsed on mobile screens so workspace gets full width
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setIsContextCollapsed(true);
+    }
+  }, []);
+
+  const toggleContextPanel = () => setIsContextCollapsed((prev) => !prev);
+
+  const handleNavigate = (path: string) => {
+    router.push(path);
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setIsContextCollapsed(true);
+    }
+  };
 
   return (
     <div className={styles.appShell}>
-      {/* Panel 1 removed */}
-
-      {/* Panel 2 & 3 wrapper */}
       <div className={styles.mainWrapper}>
         <Topbar toggleContext={toggleContextPanel} />
 
         <div className={styles.contentWrapper}>
-          {/* Panel 2: Context sidebar */}
+          {!isContextCollapsed && (
+            <div
+              className={styles.mobileBackdrop}
+              onClick={() => setIsContextCollapsed(true)}
+              aria-hidden="true"
+            />
+          )}
+
           <div className={`${styles.contextPanel} ${isContextCollapsed ? styles.collapsed : ''}`}>
             <div className={styles.contextContent}>
-              <h3 style={{ marginBottom: '16px', fontSize: '14px', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Navigation</h3>
+              <h3
+                style={{
+                  marginBottom: '12px',
+                  paddingLeft: '12px',
+                  fontFamily: 'var(--font-ui-tight)',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color: 'var(--color-text-ghost)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                }}
+              >
+                Care Workspace
+              </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                {navItems.map(item => {
-                  const isActive = pathname === item.path || (item.path !== '/doctor' && pathname.startsWith(item.path));
+                {navItems.map((item) => {
+                  const isActive =
+                    pathname === item.path ||
+                    (item.path !== '/doctor' && pathname.startsWith(item.path));
                   return (
                     <button
                       key={item.label}
-                      onClick={() => router.push(item.path)}
+                      onClick={() => handleNavigate(item.path)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '12px',
-                        padding: '10px 12px',
+                        gap: '11px',
+                        padding: '10px 13px',
                         border: 'none',
-                        background: isActive ? 'var(--color-surface-overlay)' : 'transparent',
-                        color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                        borderRadius: 'var(--radius-md)',
+                        background: isActive ? '#e6f0ea' : 'transparent',
+                        color: isActive ? '#184b31' : 'var(--color-text-muted)',
+                        borderRadius: '999px',
                         cursor: 'pointer',
                         textAlign: 'left',
-                        fontWeight: isActive ? 600 : 400,
+                        fontFamily: 'var(--font-ui-tight)',
+                        fontWeight: isActive ? 600 : 500,
                         width: '100%',
-                        transition: 'all 0.2s ease'
+                        transition: 'all 160ms ease',
                       }}
-                      onMouseOver={e => !isActive && (e.currentTarget.style.background = 'var(--color-surface-raised)')}
-                      onMouseOut={e => !isActive && (e.currentTarget.style.background = 'transparent')}
+                      onMouseOver={(e) => {
+                        if (!isActive) e.currentTarget.style.background = 'var(--color-surface-raised)';
+                      }}
+                      onMouseOut={(e) => {
+                        if (!isActive) e.currentTarget.style.background = 'transparent';
+                      }}
                     >
-                      <item.icon size={20} stroke={isActive ? 2 : 1.5} />
-                      <span style={{ fontSize: '14px' }}>{item.label}</span>
+                      <item.icon size={19} stroke={isActive ? 2.1 : 1.65} color={isActive ? '#1f7a4c' : 'currentColor'} />
+                      <span style={{ fontSize: '13.5px' }}>{item.label}</span>
                     </button>
                   );
                 })}
@@ -82,10 +123,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Panel 3: Main workspace */}
-          <main className={styles.workspace}>
-            {children}
-          </main>
+          <main className={styles.workspace}>{children}</main>
         </div>
       </div>
     </div>
